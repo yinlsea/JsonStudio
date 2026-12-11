@@ -665,6 +665,28 @@
     }
   }
 
+  async function handleClearBackslash() {
+    if (!canUseJsonTools || isProcessing) return;
+    if (!hasJsonContent) {
+      onToast($t('toolbar.noContentClearBackslash'), 'info');
+      return;
+    }
+    const operation = captureJsonOperationContext();
+    isProcessing = true;
+
+    try {
+      const cleared = operation.content
+        .replaceAll('\\"', '"')
+        .replaceAll('\\\\', '\\');
+      if (!setJsonContentValue(cleared, operation)) return;
+      await onJsonStatsUpdate();
+    } catch (e) {
+      if (isJsonOperationContextCurrent(operation)) onToast(String(e instanceof Error ? e.message : e), 'error');
+    } finally {
+      isProcessing = false;
+    }
+  }
+
   async function handleConvertToStandardJson() {
     if (!canUseJsonTools || isProcessing) return;
     if (!hasJsonContent) {
@@ -1079,6 +1101,13 @@
             <path d="M16 5c2 0 3 1 3 3v2c0 1 1 2 2 2-1 0-2 1-2 2v2c0 2-1 3-3 3"/>
           </svg>
           {$t('toolbar.format')}
+        </button>
+        <button class="toolbar-btn" onclick={handleClearBackslash} disabled={isProcessing || !canUseJsonTools} use:tooltip={$t('toolbar.clearBackslashTooltip')}>
+          <svg class="toolbar-icon" style="color: #ec4899;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 4l5 5-9 9H6v-5l9-9z"/>
+            <path d="M4 21h16"/>
+          </svg>
+          {$t('toolbar.clearBackslash')}
         </button>
         <button class="toolbar-btn" onclick={handleMinify} disabled={isProcessing || !canUseJsonTools} use:tooltip={`${$t('toolbar.minifyTooltip')} (${shortcutLabel('minify')})`}>
           <svg class="toolbar-icon" style="color: #f97316;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M9 4l3 2 3-2"/><path d="M4 10h16M4 14h16"/><path d="M12 22v-4M9 20l3-2 3 2"/></svg>
