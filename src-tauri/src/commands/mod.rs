@@ -1,4 +1,5 @@
 pub mod json;
+pub mod jq;
 pub mod window;
 pub mod shortcuts;
 pub mod file;

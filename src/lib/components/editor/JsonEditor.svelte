@@ -1776,6 +1776,7 @@
             activeTabPath={rightPanelActiveTabPath}
             activeTabName={rightPanelActiveTabName}
             activeTabId={rightPanelActiveTabId}
+            tabSize={tabSize}
             onToast={showToast}
           />
         </div>

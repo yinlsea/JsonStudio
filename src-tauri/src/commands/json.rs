@@ -60,7 +60,7 @@ pub fn json_unescape(content: &str) -> Result<String, String> {
 ///
 /// Level 3 is needed because serde_json::Value cannot represent Infinity or NaN.
 /// We sanitize those tokens to null so the rest of the structure can still be parsed.
-fn parse_to_value(content: &str) -> Result<Value, String> {
+pub(crate) fn parse_to_value(content: &str) -> Result<Value, String> {
     if let Ok(v) = serde_json::from_str::<Value>(content) {
         return Ok(v);
     }

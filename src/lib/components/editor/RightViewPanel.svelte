@@ -2,9 +2,10 @@
   import { t } from '$lib/i18n';
   import JsonTreeView from './JsonTreeView.svelte';
   import GridView from './GridView.svelte';
+  import JqPanel from './JqPanel.svelte';
   import type MonacoEditor from './MonacoEditor.svelte';
 
-  type RightViewTab = 'tree' | 'grid';
+  type RightViewTab = 'tree' | 'grid' | 'jq';
 
   let {
     content,
@@ -12,6 +13,7 @@
     activeTabPath,
     activeTabName,
     activeTabId,
+    tabSize = 2,
     onToast,
   } = $props<{
     content: string;
@@ -19,6 +21,7 @@
     activeTabPath: string | null;
     activeTabName: string | null;
     activeTabId: string;
+    tabSize?: number;
     onToast: (message: string, type?: 'success' | 'error' | 'info') => void;
   }>();
 
@@ -44,6 +47,15 @@
         <path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
       </svg>`,
     },
+    {
+      id: 'jq',
+      labelKey: 'rightPanel.jq',
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2"/>
+        <path d="m7 9 3 3-3 3"/>
+        <path d="M13 15h4"/>
+      </svg>`,
+    },
   ];
 </script>
 
@@ -58,6 +70,7 @@
           onclick={() => { activeTab = tab.id; }}
           title={$t(tab.labelKey as any)}
           type="button"
+          data-testid={`right-tab-${tab.id}`}
         >
           <span class="rvp-tab-icon">{@html tab.icon}</span>
           <span class="rvp-tab-label">{$t(tab.labelKey as any)}</span>
@@ -84,6 +97,10 @@
         <GridView {content} {editor} {activeTabPath} {activeTabName} {onToast} />
       </div>
     {/if}
+
+    <div class="rvp-view" class:rvp-view--hidden={activeTab !== 'jq'}>
+      <JqPanel {content} {editor} {activeTabId} {tabSize} {onToast} />
+    </div>
 
   </div>
 </div>

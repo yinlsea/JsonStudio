@@ -45,6 +45,9 @@ walkdir = "2.4"
 tree-sitter-language-pack = { version = "=1.8.1", default-features = false }
 reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
 rustls = { version = "0.23", default-features = false, features = ["ring"] }
+jaq-core = "3.1.2"
+jaq-std = "3.0.4"
+jaq-json = { version = "2.0.3", features = ["serde"] }
 
 [patch.crates-io]
 tree-sitter-language-pack = { path = "../vendor/tree-sitter-language-pack" }
